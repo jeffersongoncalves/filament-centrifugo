@@ -27,7 +27,7 @@ class TestPanelProvider extends PanelProvider
             ->login()
             ->authGuard('admin')
             ->pages([Dashboard::class])
-            ->databaseNotificationsPolling('30s')
+            ->databaseNotificationsPollingInterval('30s')
             ->middleware([
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,

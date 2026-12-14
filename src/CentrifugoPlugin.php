@@ -96,7 +96,7 @@ class CentrifugoPlugin implements Plugin
     public function boot(Panel $panel): void
     {
         if ($this->disablePolling) {
-            $panel->databaseNotificationsPolling(null);
+            $panel->databaseNotificationsPollingInterval(null);
         }
     }
 }
