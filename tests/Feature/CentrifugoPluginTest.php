@@ -62,7 +62,7 @@ it('turns database-notification polling off', function (): void {
 it('keeps polling when asked to', function (): void {
     $panel = Filament::getPanel('admin');
     $panel->getPlugin('filament-centrifugo')->disablePolling(false);
-    $panel->databaseNotificationsPolling('30s');
+    $panel->databaseNotificationsPollingInterval('30s');
     $panel->boot();
 
     expect($panel->getDatabaseNotificationsPollingInterval())->toBe('30s');
