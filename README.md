@@ -89,6 +89,23 @@ Notification::make()->title('Saved')->broadcast($admin);
 
 Broadcast events are queued — run a queue worker.
 
+### Live tables and widgets
+
+`liveRefresh()` refreshes open pages when records of a model are created, updated or deleted — the list page of the model's resource, plus any widget or page you list:
+
+```php
+CentrifugoPlugin::make()
+    ->liveRefresh(Order::class, [OrderStats::class, OrdersChart::class])
+    ->liveRefresh(Visit::class, [VisitStats::class], every: 30, enabled: config('realtime.visits'))
+```
+
+- `every` (seconds, default 5): changes within the window become one refresh, at its end, so a burst of writes costs a single broadcast.
+- `enabled`: feature flag. When false, no listener, broadcast or script is registered.
+- Only the model's class name goes over the websocket, on a private channel limited to users who can access the panel. The page then re-reads its data under its own authorization.
+- A page in a hidden tab or with an open modal refreshes once the tab is visible or the modal closes.
+
+It follows Eloquent events: mass updates, raw inserts and `saveQuietly()` don't trigger it. The broadcast is a delayed queued job, so it needs a queue worker and a queue driver that supports delays (not `sync`). The channel is authorized by the plugin; nothing to add to `routes/channels.php`.
+
 ### Keep polling
 
 ```php
