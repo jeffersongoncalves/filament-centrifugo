@@ -10,10 +10,12 @@ use Illuminate\Foundation\Auth\User;
 
 class TestUser extends User implements FilamentUser
 {
+    public static bool $canAccessPanel = true;
+
     protected $guarded = [];
 
     public function canAccessPanel(Panel $panel): bool
     {
-        return true;
+        return static::$canAccessPanel;
     }
 }
